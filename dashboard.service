@@ -1,0 +1,17 @@
+[Unit]
+Description=Proxmox VE console dashboard
+After=pve-cluster.service
+Conflicts=getty@tty1.service
+
+[Service]
+ExecStart=/usr/local/bin/dash.sh
+StandardInput=tty
+StandardOutput=tty
+TTYPath=/dev/tty1
+TTYReset=yes
+TTYVHangup=yes
+Environment=TERM=linux
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
